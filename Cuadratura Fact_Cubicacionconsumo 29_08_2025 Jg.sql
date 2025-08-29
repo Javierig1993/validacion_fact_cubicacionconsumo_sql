@@ -1,5 +1,5 @@
 WITH Movimientos AS (
-    -- 🟢 Entregas con proyectos distintos a '930001648'
+    -- Entregas con proyectos distintos a '930001648'
     SELECT 
         CASE WHEN ISNULL(T0.U_TipoDoc, '') = 'PM' THEN 'PM' 
              ELSE CASE WHEN ISNULL(T0.FolioPref, '') = '' THEN 'ND' ELSE T0.FolioPref END 
@@ -30,7 +30,7 @@ WITH Movimientos AS (
              T1.Project, T0.DocDate, T2.AvgPrice, T1.OcrCode2, T1.Price
 
     UNION ALL
-    -- 🟡 Entregas con proyecto '930001648'
+    -- Entregas con proyecto '930001648'
     SELECT 
         CASE WHEN ISNULL(T0.U_TipoDoc, '') = 'PM' THEN 'PM' 
              ELSE CASE WHEN ISNULL(T0.FolioPref, '') = '' THEN 'ND' ELSE T0.FolioPref END 
@@ -60,7 +60,7 @@ WITH Movimientos AS (
              T1.Project, T0.DocDate, T2.AvgPrice, T1.OcrCode2, T1.Price
 
     UNION ALL
-    -- 🔴 Devoluciones con proyectos distintos a '930001648'
+    -- Devoluciones con proyectos distintos a '930001648'
     SELECT 
         'DV' AS Tipo,
         T0.DocNum AS Folio,
@@ -84,7 +84,7 @@ WITH Movimientos AS (
              T1.Project, T0.DocDate, T2.AvgPrice, T1.OcrCode2, T1.Price
 
     UNION ALL
-    -- 🔵 Devoluciones con proyecto '930001648'
+    --Devoluciones con proyecto '930001648'
     SELECT 
         'DV' AS Tipo,
         T0.DocNum AS Folio,
@@ -107,7 +107,7 @@ WITH Movimientos AS (
              T0.DocDate, T2.AvgPrice, T1.OcrCode2, T1.Price
 ),
 ConsumoServicio AS (
-    -- 🟢 Servicios (positivos y negativos), incluyendo ajustes de proyecto
+    -- Servicios (positivos y negativos), incluyendo ajustes de proyecto
     SELECT 
         CASE WHEN ISNULL(T0.U_TipoDoc, '') = 'PM' THEN 'PM'
              ELSE CASE WHEN ISNULL(T0.FolioPref,'') = '' THEN 'ND' ELSE T0.FolioPref END
@@ -145,7 +145,7 @@ ConsumoServicio AS (
     ) T1 ON T0.DocEntry = T1.DocEntry
     WHERE T0.CANCELED <> 'Y' AND T0.DocType = 'S' AND ISNULL(T1.U_SerieTrans, '') = ''
 )
--- 🔍 Consulta final unificada con filtros
+-- Consulta final unificada con filtros
 SELECT *
 FROM (
     SELECT * FROM Movimientos
